@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Component — IoT Master</title>
+  <meta name="description" content="Full details, wiring, code and video for this IoT component.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/dashboard.html" class="navbar-brand">
+    <div class="logo-icon">⚡</div> IoT Master
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="/dashboard.html"  class="nav-link">🏠 Dashboard</a></li>
+    <li><a href="/components.html" class="nav-link active">🔌 Components</a></li>
+    <li><a href="/projects.html"   class="nav-link">🔧 Projects</a></li>
+    <li><a href="/profile.html"    class="nav-link">⭐ Saved</a></li>
+    <li><a href="/admin.html"      class="nav-link" id="nav-admin" style="display:none">🛡️ Admin</a></li>
+  </ul>
+  <div class="navbar-end">
+    <a href="/profile.html" class="user-badge">
+      <div class="avatar" id="user-avatar">U</div>
+      <span id="user-badge-name">User</span>
+    </a>
+    <button class="btn btn-sm btn-secondary" id="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <a href="/dashboard.html"  class="sidebar-link">🏠 <span>Dashboard</span></a>
+      <a href="/components.html" class="sidebar-link active">🔌 <span>Components</span></a>
+      <a href="/projects.html"   class="sidebar-link">🔧 <span>Projects</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">My Account</div>
+      <a href="/profile.html" class="sidebar-link">👤 <span>Profile & Saved</span></a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <!-- Back button -->
+    <div style="margin-bottom:1.5rem">
+      <a href="/components.html" class="btn btn-secondary btn-sm">← Back to Components</a>
+    </div>
+
+    <!-- Hero -->
+    <div class="detail-hero">
+      <div class="detail-hero-img" id="hero-img">
+        <div class="spinner"></div>
+      </div>
+      <div class="detail-hero-body">
+        <div class="detail-meta">
+          <span class="badge badge-cyan" id="comp-category">—</span>
+          <span class="badge" id="comp-difficulty-badge">—</span>
+          <span class="badge badge-blue" id="comp-interface">—</span>
+          <span class="badge badge-orange" id="comp-voltage">—</span>
+        </div>
+        <h1 class="detail-title" id="comp-name">Loading…</h1>
+        <p id="comp-desc" style="color:var(--text-secondary); margin-bottom:1.5rem"></p>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap">
+          <button class="btn btn-save" id="save-btn">☆ Save</button>
+          <a href="#" class="btn btn-secondary" id="buy-btn" target="_blank" style="display:none">🛒 Buy Component</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Grid -->
+    <div class="info-grid">
+      <div class="info-card" id="card-working">
+        <h3>⚙️ Working Principle</h3>
+        <p id="comp-working">—</p>
+      </div>
+      <div class="info-card" id="card-specs">
+        <h3>📋 Specifications</h3>
+        <p id="comp-specs">—</p>
+      </div>
+      <div class="info-card" id="card-wiring">
+        <h3>🔌 Wiring Info</h3>
+        <p id="comp-wiring">—</p>
+      </div>
+      <div class="info-card" id="card-usage">
+        <h3>📖 Usage Instructions</h3>
+        <p id="comp-usage">—</p>
+      </div>
+      <div class="info-card" id="card-apps">
+        <h3>💡 Applications</h3>
+        <p id="comp-applications">—</p>
+      </div>
+    </div>
+
+    <!-- Video -->
+    <div id="video-wrap" style="margin-bottom:2rem"></div>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/component-detail.js"></script>
+</body>
+</html>

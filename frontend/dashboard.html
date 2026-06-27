@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — IoT Master</title>
+  <meta name="description" content="IoT Master dashboard — overview of your IoT learning progress.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="/dashboard.html" class="navbar-brand">
+    <div class="logo-icon">⚡</div>
+    IoT Master
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="/dashboard.html"    class="nav-link">🏠 Dashboard</a></li>
+    <li><a href="/components.html"   class="nav-link">🔌 Components</a></li>
+    <li><a href="/projects.html"     class="nav-link">🔧 Projects</a></li>
+    <li><a href="/profile.html"      class="nav-link">⭐ Saved</a></li>
+    <li><a href="/admin.html"        class="nav-link" id="nav-admin" style="display:none">🛡️ Admin</a></li>
+  </ul>
+  <div class="navbar-end">
+    <a href="/profile.html" class="user-badge">
+      <div class="avatar" id="user-avatar">U</div>
+      <span id="user-badge-name">User</span>
+    </a>
+    <button class="btn btn-sm btn-secondary" id="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <a href="/dashboard.html"  class="sidebar-link">🏠 <span>Dashboard</span></a>
+      <a href="/components.html" class="sidebar-link">🔌 <span>Components</span></a>
+      <a href="/projects.html"   class="sidebar-link">🔧 <span>Projects</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">My Account</div>
+      <a href="/profile.html" class="sidebar-link">👤 <span>Profile & Saved</span></a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Welcome back, <span id="welcome-name">...</span> 👋</h1>
+      <p>Here's what's happening in your IoT learning journey.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-icon">🔌</div>
+        <div class="stat-value" id="stat-components">0</div>
+        <div class="stat-label">IoT Components</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-icon">🔧</div>
+        <div class="stat-value" id="stat-projects">0</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-value" id="stat-saved">0</div>
+        <div class="stat-label">Saved Components</div>
+      </div>
+    </div>
+
+    <!-- Recent Components -->
+    <div class="section-header">
+      <h2 class="section-title">Recent Components</h2>
+      <a href="/components.html" class="btn btn-secondary btn-sm">View All →</a>
+    </div>
+    <div class="grid-3" id="recent-components">
+      <div class="spinner"></div>
+    </div>
+
+    <div style="height: 2.5rem"></div>
+
+    <!-- Recent Projects -->
+    <div class="section-header">
+      <h2 class="section-title">Recent Projects</h2>
+      <a href="/projects.html" class="btn btn-secondary btn-sm">View All →</a>
+    </div>
+    <div class="grid-2" id="recent-projects">
+      <div class="spinner"></div>
+    </div>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

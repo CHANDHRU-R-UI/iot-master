@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project — IoT Master</title>
+  <meta name="description" content="Full project guide with source code, circuit diagram, steps and video.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/dashboard.html" class="navbar-brand">
+    <div class="logo-icon">⚡</div> IoT Master
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="/dashboard.html"  class="nav-link">🏠 Dashboard</a></li>
+    <li><a href="/components.html" class="nav-link">🔌 Components</a></li>
+    <li><a href="/projects.html"   class="nav-link active">🔧 Projects</a></li>
+    <li><a href="/profile.html"    class="nav-link">⭐ Saved</a></li>
+    <li><a href="/admin.html"      class="nav-link" id="nav-admin" style="display:none">🛡️ Admin</a></li>
+  </ul>
+  <div class="navbar-end">
+    <a href="/profile.html" class="user-badge">
+      <div class="avatar" id="user-avatar">U</div>
+      <span id="user-badge-name">User</span>
+    </a>
+    <button class="btn btn-sm btn-secondary" id="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <a href="/dashboard.html"  class="sidebar-link">🏠 <span>Dashboard</span></a>
+      <a href="/components.html" class="sidebar-link">🔌 <span>Components</span></a>
+      <a href="/projects.html"   class="sidebar-link active">🔧 <span>Projects</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">My Account</div>
+      <a href="/profile.html" class="sidebar-link">👤 <span>Profile & Saved</span></a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div style="margin-bottom:1.5rem">
+      <a href="/projects.html" class="btn btn-secondary btn-sm">← Back to Projects</a>
+    </div>
+
+    <!-- Hero -->
+    <div class="detail-hero">
+      <div class="detail-hero-img" id="hero-img">
+        <div class="spinner"></div>
+      </div>
+      <div class="detail-hero-body">
+        <div class="detail-meta">
+          <span class="badge badge-purple" id="proj-category">—</span>
+          <span class="badge" id="proj-difficulty-badge">—</span>
+          <span class="badge badge-green">⏱ <span id="proj-time">—</span></span>
+          <span class="badge badge-orange">💰 <span id="proj-cost">—</span></span>
+        </div>
+        <h1 class="detail-title" id="proj-name">Loading…</h1>
+        <p id="proj-desc" style="color:var(--text-secondary)"></p>
+      </div>
+    </div>
+
+    <!-- Info Grid -->
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>🎯 Objective</h3>
+        <p id="proj-objective">—</p>
+      </div>
+      <div class="info-card">
+        <h3>🔌 Components Required</h3>
+        <p id="proj-components">—</p>
+      </div>
+      <div class="info-card">
+        <h3>✅ Expected Output</h3>
+        <p id="proj-output">—</p>
+      </div>
+    </div>
+
+    <!-- Circuit Diagram -->
+    <div class="info-card" style="margin-bottom:1.5rem" id="card-circuit">
+      <h3>🗺️ Circuit Diagram</h3>
+      <div id="circuit-diagram" style="margin-top:1rem; text-align:center; color:var(--text-muted)">
+        No circuit diagram available.
+      </div>
+    </div>
+
+    <!-- Step-by-step -->
+    <div class="info-card" style="margin-bottom:1.5rem">
+      <h3>📋 Step-by-Step Guide</h3>
+      <pre id="proj-steps" style="margin-top:0.75rem">—</pre>
+    </div>
+
+    <!-- Source Code -->
+    <div class="info-card" style="margin-bottom:1.5rem">
+      <h3>💻 Source Code</h3>
+      <pre id="proj-source-code" style="margin-top:0.75rem">—</pre>
+    </div>
+
+    <!-- Video -->
+    <div id="video-wrap" style="margin-bottom:2rem"></div>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/project-detail.js"></script>
+</body>
+</html>

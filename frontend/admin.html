@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — IoT Master</title>
+  <meta name="description" content="IoT Master admin panel — manage users, components and projects.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/dashboard.html" class="navbar-brand">
+    <div class="logo-icon">⚡</div> IoT Master
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="/dashboard.html"  class="nav-link">🏠 Dashboard</a></li>
+    <li><a href="/components.html" class="nav-link">🔌 Components</a></li>
+    <li><a href="/projects.html"   class="nav-link">🔧 Projects</a></li>
+    <li><a href="/profile.html"    class="nav-link">⭐ Saved</a></li>
+    <li><a href="/admin.html"      class="nav-link active" id="nav-admin">🛡️ Admin</a></li>
+  </ul>
+  <div class="navbar-end">
+    <a href="/profile.html" class="user-badge">
+      <div class="avatar" id="user-avatar">U</div>
+      <span id="user-badge-name">User</span>
+    </a>
+    <button class="btn btn-sm btn-secondary" id="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Admin</div>
+      <a href="#" class="sidebar-link" onclick="switchTab('users')">👥 <span>Users</span></a>
+      <a href="#" class="sidebar-link" onclick="switchTab('components')">🔌 <span>Components</span></a>
+      <a href="#" class="sidebar-link" onclick="switchTab('projects')">🔧 <span>Projects</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Navigate</div>
+      <a href="/dashboard.html" class="sidebar-link">🏠 <span>Dashboard</span></a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <!-- Admin Banner -->
+    <div class="admin-banner">
+      <span>🛡️</span>
+      <span>Admin Control Panel — You have full management access to users, components, and projects.</span>
+      <span class="role-badge" style="margin-left:auto">ADMIN</span>
+    </div>
+
+    <div class="page-header">
+      <h1>🛡️ Admin Panel</h1>
+      <p>Manage all platform content and users.</p>
+    </div>
+
+    <!-- Admin Stats -->
+    <div class="stats-grid" style="margin-bottom:2rem">
+      <div class="stat-card blue">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value" id="admin-users">—</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+      <div class="stat-card cyan">
+        <div class="stat-icon">🔌</div>
+        <div class="stat-value" id="admin-components">—</div>
+        <div class="stat-label">Components</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-icon">🔧</div>
+        <div class="stat-value" id="admin-projects">—</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-value" id="admin-saved">—</div>
+        <div class="stat-label">Total Saves</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs-bar">
+      <button class="admin-tab active" data-tab="users">👥 Users</button>
+      <button class="admin-tab" data-tab="components">🔌 Components</button>
+      <button class="admin-tab" data-tab="projects">🔧 Projects</button>
+    </div>
+
+    <!-- Users Tab -->
+    <div class="tab-panel" id="panel-users" style="display:block">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>All Users</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+            <tbody id="users-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Components Tab -->
+    <div class="tab-panel" id="panel-components">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>All Components</h3>
+          <button class="btn btn-primary btn-sm" id="add-component-btn">+ Add Component</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Difficulty</th><th>Actions</th></tr></thead>
+            <tbody id="components-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Tab -->
+    <div class="tab-panel" id="panel-projects">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>All Projects</h3>
+          <button class="btn btn-primary btn-sm" id="add-project-btn">+ Add Project</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Difficulty</th><th>Actions</th></tr></thead>
+            <tbody id="projects-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+      <h2 class="modal-title" id="modal-title">Add Item</h2>
+      <button class="btn btn-secondary btn-sm" id="modal-close">✕ Close</button>
+    </div>
+    <form id="item-form">
+      <div id="modal-fields"></div>
+      <div style="display:flex;gap:0.75rem;margin-top:1.5rem">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-secondary" id="modal-close-2" onclick="closeModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

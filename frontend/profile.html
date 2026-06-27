@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — IoT Master</title>
+  <meta name="description" content="Your IoT Master profile and saved components.">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .profile-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex; align-items: center; gap: 2rem;
+      margin-bottom: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .profile-hero::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--gradient-cyan);
+    }
+    .profile-avatar-lg {
+      width: 80px; height: 80px;
+      background: var(--gradient-cyan);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 800; color: #0a0e1a;
+      flex-shrink: 0;
+    }
+    .profile-info h2 { font-size: 1.5rem; font-weight: 800; }
+    .profile-info p  { color: var(--text-secondary); margin-top: 0.25rem; }
+    .profile-meta { display: flex; gap: 1.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .profile-meta span { font-size: 0.8rem; color: var(--text-muted); }
+    .profile-meta strong { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/dashboard.html" class="navbar-brand">
+    <div class="logo-icon">⚡</div> IoT Master
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="/dashboard.html"  class="nav-link">🏠 Dashboard</a></li>
+    <li><a href="/components.html" class="nav-link">🔌 Components</a></li>
+    <li><a href="/projects.html"   class="nav-link">🔧 Projects</a></li>
+    <li><a href="/profile.html"    class="nav-link active">⭐ Saved</a></li>
+    <li><a href="/admin.html"      class="nav-link" id="nav-admin" style="display:none">🛡️ Admin</a></li>
+  </ul>
+  <div class="navbar-end">
+    <a href="/profile.html" class="user-badge">
+      <div class="avatar" id="user-avatar">U</div>
+      <span id="user-badge-name">User</span>
+    </a>
+    <button class="btn btn-sm btn-secondary" id="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <a href="/dashboard.html"  class="sidebar-link">🏠 <span>Dashboard</span></a>
+      <a href="/components.html" class="sidebar-link">🔌 <span>Components</span></a>
+      <a href="/projects.html"   class="sidebar-link">🔧 <span>Projects</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">My Account</div>
+      <a href="/profile.html" class="sidebar-link active">👤 <span>Profile & Saved</span></a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <!-- Profile Hero -->
+    <div class="profile-hero">
+      <div class="profile-avatar-lg" id="profile-avatar">U</div>
+      <div class="profile-info">
+        <h2 id="profile-name">Loading…</h2>
+        <p id="profile-email">—</p>
+        <div class="profile-meta">
+          <span>Role: <strong id="profile-role">—</strong></span>
+          <span>Member since: <strong id="profile-joined">—</strong></span>
+          <span>Saved: <strong id="saved-count">0</strong> components</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saved Components -->
+    <div class="section-header">
+      <h2 class="section-title">⭐ Saved Components</h2>
+      <a href="/components.html" class="btn btn-secondary btn-sm">Browse More →</a>
+    </div>
+
+    <div class="empty-state" id="saved-empty" style="display:none">
+      <div class="icon">⭐</div>
+      <h3>No saved components yet</h3>
+      <p>Browse components and hit the Save button to bookmark them here.</p>
+      <a href="/components.html" class="btn btn-primary" style="margin-top:1rem">Explore Components</a>
+    </div>
+
+    <div class="grid-3" id="saved-grid"></div>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/profile.js"></script>
+</body>
+</html>

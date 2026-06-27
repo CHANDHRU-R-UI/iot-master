@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — IoT Master</title>
+  <meta name="description" content="Browse IoT projects — step-by-step guides with source code and circuit diagrams.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/dashboard.html" class="navbar-brand">
+    <div class="logo-icon">⚡</div> IoT Master
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="/dashboard.html"  class="nav-link">🏠 Dashboard</a></li>
+    <li><a href="/components.html" class="nav-link">🔌 Components</a></li>
+    <li><a href="/projects.html"   class="nav-link active">🔧 Projects</a></li>
+    <li><a href="/profile.html"    class="nav-link">⭐ Saved</a></li>
+    <li><a href="/admin.html"      class="nav-link" id="nav-admin" style="display:none">🛡️ Admin</a></li>
+  </ul>
+  <div class="navbar-end">
+    <a href="/profile.html" class="user-badge">
+      <div class="avatar" id="user-avatar">U</div>
+      <span id="user-badge-name">User</span>
+    </a>
+    <button class="btn btn-sm btn-secondary" id="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <a href="/dashboard.html"  class="sidebar-link">🏠 <span>Dashboard</span></a>
+      <a href="/components.html" class="sidebar-link">🔌 <span>Components</span></a>
+      <a href="/projects.html"   class="sidebar-link active">🔧 <span>Projects</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">My Account</div>
+      <a href="/profile.html" class="sidebar-link">👤 <span>Profile & Saved</span></a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>IoT Projects</h1>
+      <p>Step-by-step guides with source code & circuit diagrams — <span id="result-count"></span></p>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <span class="icon">🔍</span>
+        <input type="text" id="search-input" class="input-text" placeholder="Search projects…">
+      </div>
+      <select id="filter-category" class="select-input">
+        <option value="">All Categories</option>
+      </select>
+      <select id="filter-difficulty" class="select-input">
+        <option value="">All Levels</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+      <button class="btn btn-secondary" id="clear-filters">✕ Clear</button>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-overlay" id="loading">
+      <div class="spinner"></div>
+      <span>Loading projects…</span>
+    </div>
+
+    <!-- Empty -->
+    <div class="empty-state" id="empty-state" style="display:none">
+      <div class="icon">🔧</div>
+      <h3>No projects found</h3>
+      <p>Try a different search or clear your filters.</p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid-2" id="projects-grid">
+
+  <div class="item-card fade-in project-card" data-category="home automation" data-difficulty="beginner">
+    <div class="item-card-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMzMTJlODEiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2E1YjRmYyIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U21hcnQgVGVtcGVyYXR1cmUgTW9uaXRvcjwvdGV4dD4KPC9zdmc+" alt="Smart Temperature Monitor"></div>
+    <div class="item-card-body">
+      <div class="item-card-title">Smart Temperature Monitor</div>
+      <div class="item-card-desc">Build a real-time temperature and humidity monitoring system using DHT11 and Arduino that displays data on an LCD and sends alerts when thresholds are exceeded.</div>
+      
+      <!-- Full Details -->
+      <div class="item-card-full-details" style="display:none; margin-top:1rem; border-top:1px solid var(--border); padding-top:1rem;">
+        <p><strong>Objective:</strong> Create a standalone device that continuously monitors room temperature and humidity, displays readings on a 16x2 LCD, and blinks an LED warning when temperature exceeds 35°C.</p>
+        <p><strong>Components:</strong> Arduino Uno, DHT11 Sensor, 16x2 LCD (I2C), LED, 220Ω Resistor, Breadboard, Jumper Wires</p>
+        <p><strong>Expected Output:</strong> LCD shows live temperature and humidity readings. LED blinks when temp > 35°C. Serial monitor logs data every second.</p>
+        <p><strong>Steps:</strong> <br>1. Connect DHT11 data pin to Arduino D2 with 10kΩ pull-up<br>2. Wire I2C LCD: SDA→A4, SCL→A5, VCC→5V, GND→GND<br>3. Connect LED with 220Ω resistor to D13<br>4. Upload the sketch<br>5. Open Serial Monitor at 9600 baud<br>6. Verify LCD shows readings and LED activates above threshold</p>
+        <p><strong>Source Code:</strong> <pre style="background:#0f172a; color:#fff; padding:10px; border-radius:5px; overflow-x:auto;">#include <DHT.h><br>#include <Wire.h><br>#include <LiquidCrystal_I2C.h><br><br>#define DHT_PIN 2<br>#define DHT_TYPE DHT11<br>#define LED_PIN 13<br>#define TEMP_THRESHOLD 35<br><br>DHT dht(DHT_PIN, DHT_TYPE);<br>LiquidCrystal_I2C lcd(0x27, 16, 2);<br><br>void setup() {<br>  Serial.begin(9600);<br>  dht.begin();<br>  lcd.init();<br>  lcd.backlight();<br>  pinMode(LED_PIN, OUTPUT);<br>  lcd.setCursor(0, 0);<br>  lcd.print("IoT Temp Monitor");<br>  delay(2000);<br>}<br><br>void loop() {<br>  float temp = dht.readTemperature();<br>  float hum  = dht.readHumidity();<br><br>  if (isnan(temp) || isnan(hum)) {<br>    Serial.println("Sensor error!");<br>    return;<br>  }<br><br>  lcd.clear();<br>  lcd.setCursor(0, 0);<br>  lcd.print("Temp: "); lcd.print(temp); lcd.print("C");<br>  lcd.setCursor(0, 1);<br>  lcd.print("Hum:  "); lcd.print(hum);  lcd.print("%");<br><br>  Serial.print("Temp: "); Serial.print(temp);<br>  Serial.print("C  Hum: "); Serial.println(hum);<br><br>  digitalWrite(LED_PIN, temp > TEMP_THRESHOLD ? HIGH : LOW);<br>  delay(1000);<br>}</pre></p>
+        <div style="margin-top:1rem;">
+            <a href="https://www.youtube.com/watch?v=OogldLc9uYc" target="_blank" class="btn btn-sm btn-secondary">🎬 YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="item-card-footer">
+      <span class="badge badge-cyan">Home Automation</span>
+      <span class="badge badge-gray">Beginner</span>
+      <span class="badge badge-blue">2–3 hours</span>
+      <button class="btn btn-sm btn-secondary toggle-details-btn" onclick="this.parentElement.previousElementSibling.querySelector('.item-card-full-details').style.display = this.parentElement.previousElementSibling.querySelector('.item-card-full-details').style.display === 'none' ? 'block' : 'none';">Details</button>
+    </div>
+  </div>
+  <div class="item-card fade-in project-card" data-category="security" data-difficulty="beginner">
+    <div class="item-card-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMzMTJlODEiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2E1YjRmYyIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VWx0cmFzb25pYyBEaXN0YW5jZSBBbGFybTwvdGV4dD4KPC9zdmc+" alt="Ultrasonic Distance Alarm"></div>
+    <div class="item-card-body">
+      <div class="item-card-title">Ultrasonic Distance Alarm</div>
+      <div class="item-card-desc">A proximity alarm system using HC-SR04 ultrasonic sensor and a buzzer. Triggers an alarm when an object comes within a set distance.</div>
+      
+      <!-- Full Details -->
+      <div class="item-card-full-details" style="display:none; margin-top:1rem; border-top:1px solid var(--border); padding-top:1rem;">
+        <p><strong>Objective:</strong> Measure distance using sound waves and alert via buzzer and LED when any object enters within 20cm range. Display distance on Serial Monitor.</p>
+        <p><strong>Components:</strong> Arduino Uno, HC-SR04 Ultrasonic Sensor, Buzzer, LED, 220Ω Resistor, Breadboard, Jumper Wires</p>
+        <p><strong>Expected Output:</strong> Distance printed to serial monitor in real-time. Buzzer and LED activate when distance drops below 20cm threshold.</p>
+        <p><strong>Steps:</strong> <br>1. Wire HC-SR04: VCC→5V, GND→GND, Trig→D9, Echo→D10<br>2. Connect buzzer positive to D8, negative to GND<br>3. Connect LED with 220Ω resistor to D13<br>4. Upload sketch<br>5. Test by moving hand in front of sensor</p>
+        <p><strong>Source Code:</strong> <pre style="background:#0f172a; color:#fff; padding:10px; border-radius:5px; overflow-x:auto;">#define TRIG_PIN 9<br>#define ECHO_PIN 10<br>#define BUZZER   8<br>#define LED      13<br>#define THRESHOLD 20  // cm<br><br>void setup() {<br>  Serial.begin(9600);<br>  pinMode(TRIG_PIN, OUTPUT);<br>  pinMode(ECHO_PIN, INPUT);<br>  pinMode(BUZZER, OUTPUT);<br>  pinMode(LED, OUTPUT);<br>}<br><br>long getDistance() {<br>  digitalWrite(TRIG_PIN, LOW);  delayMicroseconds(2);<br>  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);<br>  digitalWrite(TRIG_PIN, LOW);<br>  long duration = pulseIn(ECHO_PIN, HIGH);<br>  return duration * 0.034 / 2;<br>}<br><br>void loop() {<br>  long dist = getDistance();<br>  Serial.print("Distance: "); Serial.print(dist); Serial.println(" cm");<br><br>  if (dist < THRESHOLD && dist > 0) {<br>    digitalWrite(LED, HIGH);<br>    tone(BUZZER, 1000, 200);<br>  } else {<br>    digitalWrite(LED, LOW);<br>    noTone(BUZZER);<br>  }<br>  delay(100);<br>}</pre></p>
+        <div style="margin-top:1rem;">
+            <a href="https://www.youtube.com/watch?v=ZejQOX69K5M" target="_blank" class="btn btn-sm btn-secondary">🎬 YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="item-card-footer">
+      <span class="badge badge-cyan">Security</span>
+      <span class="badge badge-gray">Beginner</span>
+      <span class="badge badge-blue">1–2 hours</span>
+      <button class="btn btn-sm btn-secondary toggle-details-btn" onclick="this.parentElement.previousElementSibling.querySelector('.item-card-full-details').style.display = this.parentElement.previousElementSibling.querySelector('.item-card-full-details').style.display === 'none' ? 'block' : 'none';">Details</button>
+    </div>
+  </div>
+  <div class="item-card fade-in project-card" data-category="home automation" data-difficulty="intermediate">
+    <div class="item-card-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMzMTJlODEiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2E1YjRmYyIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U21hcnQgSG9tZSBMaWdodCBDb250cm9sIHZpYSBXaS1GaTwvdGV4dD4KPC9zdmc+" alt="Smart Home Light Control via Wi-Fi"></div>
+    <div class="item-card-body">
+      <div class="item-card-title">Smart Home Light Control via Wi-Fi</div>
+      <div class="item-card-desc">Control a relay (lights/fan) remotely over Wi-Fi using NodeMCU ESP8266 and a simple web interface served from the MCU itself.</div>
+      
+      <!-- Full Details -->
+      <div class="item-card-full-details" style="display:none; margin-top:1rem; border-top:1px solid var(--border); padding-top:1rem;">
+        <p><strong>Objective:</strong> Host a mini web server on ESP8266 that lets any device on the same Wi-Fi network toggle a relay-controlled appliance via a browser button.</p>
+        <p><strong>Components:</strong> NodeMCU ESP8266, 5V Relay Module, Jumper Wires, 5V Power Supply, Appliance (fan/lamp)</p>
+        <p><strong>Expected Output:</strong> Web page accessible at ESP8266s IP address. Clicking the button on the page toggles the relay/appliance ON or OFF. Status reflected live on the page.</p>
+        <p><strong>Steps:</strong> <br>1. Install ESP8266 board in Arduino IDE (Board Manager)<br>2. Connect relay IN to NodeMCU D1, VCC to 5V (VIN), GND to GND<br>3. Update ssid and password in the sketch<br>4. Upload sketch and note the IP from Serial Monitor<br>5. Open browser on same network and navigate to that IP<br>6. Test toggle button</p>
+        <p><strong>Source Code:</strong> <pre style="background:#0f172a; color:#fff; padding:10px; border-radius:5px; overflow-x:auto;">#include <ESP8266WiFi.h><br>#include <ESP8266WebServer.h><br><br>const char* ssid     = "YOUR_WIFI_SSID";<br>const char* password = "YOUR_WIFI_PASSWORD";<br><br>#define RELAY_PIN D1<br>ESP8266WebServer server(80);<br>bool relayState = false;<br><br>String buildPage() {<br>  String html = "<!DOCTYPE html><html><head><title>Smart Light</title>";<br>  html += "<style>body{font-family:sans-serif;text-align:center;background:#1a1a2e;color:#eee;}";<br>  html += "button{padding:20px 40px;font-size:1.2rem;border:none;border-radius:10px;cursor:pointer;}";<br>  html += ".on{background:#4fd1c7;color:#000;}.off{background:#fc8181;color:#fff;}</style></head><body>";<br>  html += "<h1>⚡ Smart Light Control</h1>";<br>  html += "<p>Status: <strong>" + String(relayState ? "ON" : "OFF") + "</strong></p>";<br>  html += "<form action=/toggle method=POST>";<br>  html += "<button class=" + String(relayState ? "on" : "off") + " type=submit>";<br>  html += relayState ? "Turn OFF" : "Turn ON";<br>  html += "</button></form></body></html>";<br>  return html;<br>}<br><br>void handleRoot() { server.send(200, "text/html", buildPage()); }<br>void handleToggle() {<br>  relayState = !relayState;<br>  digitalWrite(RELAY_PIN, relayState ? LOW : HIGH); // Active LOW relay<br>  server.sendHeader("Location", "/");<br>  server.send(302, "text/plain", "");<br>}<br><br>void setup() {<br>  Serial.begin(115200);<br>  pinMode(RELAY_PIN, OUTPUT);<br>  digitalWrite(RELAY_PIN, HIGH); // Start OFF<br>  WiFi.begin(ssid, password);<br>  Serial.print("Connecting");<br>  while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }<br>  Serial.println("<br>Connected! IP: " + WiFi.localIP().toString());<br>  server.on("/", handleRoot);<br>  server.on("/toggle", HTTP_POST, handleToggle);<br>  server.begin();<br>}<br><br>void loop() { server.handleClient(); }</pre></p>
+        <div style="margin-top:1rem;">
+            <a href="https://www.youtube.com/watch?v=G6CqvhXpBKM" target="_blank" class="btn btn-sm btn-secondary">🎬 YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="item-card-footer">
+      <span class="badge badge-cyan">Home Automation</span>
+      <span class="badge badge-gray">Intermediate</span>
+      <span class="badge badge-blue">3–5 hours</span>
+      <button class="btn btn-sm btn-secondary toggle-details-btn" onclick="this.parentElement.previousElementSibling.querySelector('.item-card-full-details').style.display = this.parentElement.previousElementSibling.querySelector('.item-card-full-details').style.display === 'none' ? 'block' : 'none';">Details</button>
+    </div>
+  </div>
+</div>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/projects.js"></script>
+</body>
+</html>
